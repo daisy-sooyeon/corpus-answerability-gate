@@ -1,6 +1,6 @@
-results/
-figures/
-data/
+/results/
+/figures/
+/data/
 __pycache__/
 *.pyc
 .env
