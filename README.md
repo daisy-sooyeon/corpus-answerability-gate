@@ -114,8 +114,9 @@ The BioASQ-Factoid checkpoint is not released (Section 5.2).
 
 ## License
 
-The license for this code has not been selected yet. It will apply only to the code, not to the datasets or
-pretrained models (see the thesis, Section 5.2).
+The code in this repository is released under the [MIT License](LICENSE). The license covers the code and the
+released gate checkpoints only; the benchmark datasets and pretrained models keep their own licenses and terms
+(see Section 5.2 of the thesis).
 
 ## Citation
 
