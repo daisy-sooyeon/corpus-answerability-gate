@@ -1,8 +1,11 @@
 # Shared settings for the pipeline scripts (sourced). Run everything from the repository root.
+# Environment overrides: DATASETS, MODELS, SEEDS, N_QUESTIONS, VLLM_CONFIG (vLLM settings file, e.g. a lower
+# gpu_memory_utilization), SMOKE=1 (quick end-to-end test: tiny selection grids).
 PY="${PYTHON:-python}"
 DATASETS="${DATASETS:-hotpotqa musique 2wiki bioasq_factoid}"
 MODELS="${MODELS:-Qwen/Qwen3-4B Qwen/Qwen3-8B google/gemma-3-4b-it meta-llama/Llama-3.1-8B-Instruct}"
-SEEDS="0 1 2 3 4"
+export DATASETS SEEDS="${SEEDS:-0 1 2 3 4}"
+export SEEDS
 ENC=mixedbread-ai/mxbai-embed-large-v1
 TAG=infonce_d128_t0.1_e40_q_repel_a2m0   # selected configuration (Section 4.1.4)
 # train the contrastive gate: train_gate <dataset> <train_seed> <output_dir> [extra src.contrastive args]

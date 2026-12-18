@@ -19,7 +19,7 @@ import numpy as np
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
-from scripts.analysis.u80_thresholds import CKPT, DATASETS, ENC, exact_th
+from scripts.analysis.u80_thresholds import CKPT, DATASETS, ENC, SEEDS, exact_th
 from src.data.loader import get_loader_and_mode
 from src.data.modifier import ContextModifier
 from src.eval_sets import build_qgen_splits, encode_cached
@@ -45,7 +45,7 @@ def main():
         y = np.array([s.context_removed for s in samples])
         _, val, _ = build_qgen_splits(ds, cache_dir="results/dataset", seed=2024, ratios=(0.8, 0.2, 0.0))
         vu = [q for q, l in zip(val.queries, val.labels) if l == 1]
-        for s in range(5):
+        for s in SEEDS:
             gate = AnswerabilityGate(encoder_model=ENC).load(CKPT.format(ds=ds, s=s))
             sv = np.asarray(gate.scores(vu), dtype=np.float32)
             st = np.asarray(gate.scores([x.question for x in samples]), dtype=np.float32)

@@ -29,7 +29,8 @@ from src.eval_sets import build_qgen_splits, encode_cached, load_qgen
 from src.retrieval.retriever import gold_pool_from_samples
 
 ENC = "mixedbread-ai/mxbai-embed-large-v1"
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
+SEEDS = [int(s) for s in os.environ.get("SEEDS", "0 1 2 3 4").split()]
 CKPT = "results/contrastive_seeds/{ds}/infonce_d128_t0.1_e40_q_repel_a2m0_sp2024_ts{s}_origeval_v20/contrastive_{ds}"
 OUT = "results/u80"
 
@@ -59,7 +60,7 @@ def main():
 
         _, val, _ = build_qgen_splits(ds, cache_dir="results/dataset", seed=2024, ratios=(0.8, 0.2, 0.0))
         val_unans = [q for q, l in zip(val.queries, val.labels) if l == 1]
-        for s in range(5):
+        for s in SEEDS:
             gate = AnswerabilityGate(encoder_model=ENC).load(CKPT.format(ds=ds, s=s))
             th = exact_th(gate.scores(val_unans))
             skip = gate.scores(test_q) < th
@@ -76,10 +77,10 @@ def main():
     for ds in DATASETS + ["mean"]:
         sk = [r["skip"] for r in rows if ds == "mean" or r["dataset"] == ds]
         if ds == "mean":
-            per_seed = [np.mean([r["skip"] for r in rows if r["seed"] == s]) for s in range(5)]
-            print(f"Table 4.2 average: {np.mean(per_seed) * 100:.1f} ± {np.std(per_seed, ddof=1) * 100:.1f}")
+            per_seed = [np.mean([r["skip"] for r in rows if r["seed"] == s]) for s in SEEDS]
+            print(f"Table 4.2 average: {np.mean(per_seed) * 100:.1f} ± {np.std(per_seed, ddof=1) if len(per_seed) > 1 else 0 * 100:.1f}")
         else:
-            print(f"Table 4.2 {ds:15s}: {np.mean(sk) * 100:.1f} ± {np.std(sk, ddof=1) * 100:.1f}")
+            print(f"Table 4.2 {ds:15s}: {np.mean(sk) * 100:.1f} ± {np.std(sk, ddof=1) if len(sk) > 1 else 0 * 100:.1f}")
 
 
 if __name__ == "__main__":

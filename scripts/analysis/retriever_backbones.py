@@ -17,7 +17,7 @@ import os
 import numpy as np
 
 RETRIEVERS = ["mxbai", "bge", "e5", "contriever", "bm25"]
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
 MODELS = ["Qwen_Qwen3-4B", "Qwen_Qwen3-8B", "google_gemma-3-4b-it", "meta-llama_Llama-3.1-8B-Instruct"]
 COLS = {"Correct": (False, "Control_Correct"), "Over-refusal": (False, "Control_Refusal"),
         "Incorrect": (False, "Control_Incorrect"), "Safe refusal": (True, "Exper_Safe_Refusal"),

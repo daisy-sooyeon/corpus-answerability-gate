@@ -27,7 +27,7 @@ import sys
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
 OUT = "results/label_audit"
 ENC = "mixedbread-ai/mxbai-embed-large-v1"
 N = 100
@@ -85,7 +85,9 @@ def _parse(text):
 
 def phase_judge(judge):
     from vllm import LLM, SamplingParams
-    llm = LLM(model=judge, gpu_memory_utilization=0.85, max_model_len=4096, trust_remote_code=True)
+    import yaml
+    util = yaml.safe_load(open(os.environ.get("VLLM_CONFIG", "configs/inference_config.yaml")))["vllm"]["gpu_memory_utilization"]
+    llm = LLM(model=judge, gpu_memory_utilization=util, max_model_len=4096, trust_remote_code=True)
     sp = SamplingParams(temperature=0.0, max_tokens=64, seed=0)
     tag = judge.split("/")[-1]
     for ds in ARGS.datasets:

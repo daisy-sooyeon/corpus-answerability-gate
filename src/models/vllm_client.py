@@ -7,6 +7,7 @@ from .base import BaseInferenceClient
 class VLLMClient(BaseInferenceClient):
     def __init__(self, model_name: str, config_path: str = "configs/inference_config.yaml"):
         super().__init__(model_name)
+        config_path = os.environ.get("VLLM_CONFIG", config_path)
         try:
             from vllm import LLM, SamplingParams
         except ImportError:

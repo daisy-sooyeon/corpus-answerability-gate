@@ -36,7 +36,8 @@ from src.eval_sets import build_qgen_splits, compute_metrics, encode_cached, gol
     sweep_threshold, _l2norm
 
 ENC = "mixedbread-ai/mxbai-embed-large-v1"
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
+SEEDS = [int(s) for s in os.environ.get("SEEDS", "0 1 2 3 4").split()]
 TAG = "infonce_d128_t0.1_e40_q_repel_a2m0"
 CKPT = "results/contrastive_seeds/{ds}/" + TAG + "_sp2024_ts{s}_origeval_v20/contrastive_{ds}"
 FRACS = [0.0, 0.25, 0.5, 1.0]
@@ -45,7 +46,7 @@ OUT = "results/tables"
 
 def _ms(v):
     v = np.asarray(v, dtype=float)
-    return f"{v.mean():.3f}±{v.std(ddof=1):.3f}"
+    return f"{v.mean():.3f}±{v.std(ddof=1) if len(v) > 1 else 0:.3f}"
 
 
 def _data(ds):
@@ -80,11 +81,11 @@ def phase_table():
         P = _l2norm(g_raw)
         m = _eval(_ood(_l2norm(q_raw), P), y, _ood(_l2norm(v_raw), P), y_val)
         rows.append({"method": "Retrieval score", "dataset": ds, "f1": f"{m['f1']:.3f}", "ba": f"{m['balanced_acc']:.3f}"})
-        ours = [json.load(open(CKPT.format(ds=ds, s=s) + "_metrics.json"))["original"] for s in range(5)]
+        ours = [json.load(open(CKPT.format(ds=ds, s=s) + "_metrics.json"))["original"] for s in SEEDS]
         rows.append({"method": "Contrastive (ours)", "dataset": ds,
                      "f1": _ms([o["f1"] for o in ours]), "ba": _ms([o["balanced_acc"] for o in ours])})
         for fam, name in (("kmeans", "K-means"), ("gmm", "GMM"), ("oneclass", "One-class")):
-            rs = [json.load(open(f)) for f in sorted(glob.glob(f"results/baseline_seeds/{fam}_{ds}_s[0-4].json"))]
+            rs = [json.load(open(f)) for f in sorted(glob.glob(f"results/baseline_seeds/{fam}_{ds}_s[0-9].json"))]
             if rs:
                 rows.append({"method": name, "dataset": ds, "f1": _ms([r["test_f1"] for r in rs]),
                              "ba": _ms([r["test_ba"] for r in rs])})
@@ -107,12 +108,12 @@ def phase_distractor():
 
     os.makedirs(OUT, exist_ok=True)
     rows = []
-    for ds in DATASETS[:3]:
+    for ds in [d for d in DATASETS if d != "bioasq_factoid"]:
         y, y_val, q_raw, v_raw, g_raw, distract = _data(ds)
         d_raw = encode_cached(distract, ENC, f"distractor_only_{ds}_n{len(distract)}", normalize=False)
         order = np.random.default_rng(0).permutation(len(distract))
         models = []
-        for s in range(5):
+        for s in SEEDS:
             clf = AnswerabilityContrastive().load(CKPT.format(ds=ds, s=s))
             models.append((proj(clf.q_proj, q_raw), proj(clf.q_proj, v_raw), proj(clf.p_proj, g_raw),
                            proj(clf.p_proj, d_raw)))

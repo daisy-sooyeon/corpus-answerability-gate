@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
 MODELS = ["Qwen_Qwen3-4B", "Qwen_Qwen3-8B", "google_gemma-3-4b-it", "meta-llama_Llama-3.1-8B-Instruct"]
 CKPT = "results/contrastive_seeds/{ds}/infonce_d128_t0.1_e40_q_repel_a2m0_sp2024_ts0_origeval_v20/contrastive_{ds}"
 

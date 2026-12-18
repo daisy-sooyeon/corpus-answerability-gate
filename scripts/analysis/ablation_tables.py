@@ -15,20 +15,21 @@ import os
 
 import numpy as np
 
-DATASETS = ["hotpotqa", "2wiki", "musique", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa 2wiki musique bioasq_factoid").split()
+SEEDS = [int(s) for s in os.environ.get("SEEDS", "0 1 2 3 4").split()]
 FULL = "infonce_d128_t0.1_e40_q_repel_a2m0"
 NONE = "infonce_d128_t0.1_e40_none"
 
 
 def _f1(pattern):
     v = [json.load(open(f))["original"]["f1"] for f in sorted(glob.glob(pattern))]
-    assert len(v) == 5, (pattern, len(v))
-    return f"{np.mean(v):.3f}±{np.std(v, ddof=1):.3f}"
+    assert len(v) == len(SEEDS), (pattern, len(v))
+    return f"{np.mean(v):.3f}±{np.std(v, ddof=1) if len(v) > 1 else 0:.3f}"
 
 
 def main():
     os.makedirs("results/tables", exist_ok=True)
-    m = lambda root, tag, ds: f"{root}/{ds}/{tag}_sp2024_ts[0-4]_origeval_v20/contrastive_{ds}_metrics.json"
+    m = lambda root, tag, ds: f"{root}/{ds}/{tag}_sp2024_ts[0-9]_origeval_v20/contrastive_{ds}_metrics.json"
     rep = [{"dataset": ds, "full": _f1(m("results/contrastive_seeds", FULL, ds)),
             "wo_repulsion": _f1(m("results/contrastive_norepel", NONE, ds))} for ds in DATASETS]
     qs = [{"dataset": ds, **{f"K={k}": _f1(m(f"results/contrastive_qsize/qn{k}", FULL, ds)) for k in (1, 2, 5, 10)}}

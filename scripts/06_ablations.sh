@@ -13,7 +13,7 @@ for DS in $DATASETS; do for S in $SEEDS; do
 done; done
 $PY -m scripts.analysis.ablation_tables
 # one-at-a-time sweeps around the selected configuration (HotpotQA, 2WikiMultiHopQA)
-for DS in hotpotqa 2wiki; do for S in $SEEDS; do
+for DS in $(echo $DATASETS | tr ' ' '\n' | grep -xE 'hotpotqa|2wiki'); do for S in $SEEDS; do
   for T in 0.05 0.07 0.15 0.2 0.3; do train_gate $DS $S results/contrastive_hparam --temperature $T; done
   for A in 0.5 1.0 4.0 8.0 16.0; do train_gate $DS $S results/contrastive_hparam --repel_alpha $A; done
   for D in -0.3 -0.2 -0.1 0.1 0.2; do train_gate $DS $S results/contrastive_hparam --repel_margin $D; done

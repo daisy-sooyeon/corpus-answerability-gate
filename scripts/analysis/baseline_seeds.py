@@ -40,7 +40,7 @@ from src.eval_sets import encode_cached
 from src.retrieval.answerability_classifier import _fit_gmm, _fit_kmeans
 
 OUT = "results/baseline_seeds"
-SEEDS = [0, 1, 2, 3, 4]
+SEEDS = [int(s) for s in os.environ.get("SEEDS", "0 1 2 3 4").split()]
 RATIO = 0.20
 GMM_COV = "spherical"
 S0 = "results/baseline_grid_s0"

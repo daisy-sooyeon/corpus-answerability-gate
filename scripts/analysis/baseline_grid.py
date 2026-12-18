@@ -47,7 +47,7 @@ from src.retrieval.answerability_classifier import _fit_gmm, _fit_kmeans, _fit_p
 from src.retrieval.cluster_summarizer import PROMPT_TEMPLATE, _clean, _truncate_words
 
 ENC = "mixedbread-ai/mxbai-embed-large-v1"
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
 RATIOS = [0.02, 0.05, 0.10, 0.20]
 COVS = ("diag", "spherical")
 SEED = int(os.environ.get("BASELINE_SEED", 0))
@@ -124,6 +124,8 @@ def _fit_gmm_bic(embs, covariance_type, max_components=100, step=5, random_state
 
 def _configs(summ):
     """(family, kind, option, ratio)"""
+    if os.environ.get("SMOKE") == "1":  # quick end-to-end test: the selected configurations only
+        return [("kmeans", "kmeans_qspace", None, 0.20), ("gmm", "gmm_qspace", "spherical", 0.20)]
     cs = [("kmeans", "kmeans", None, r) for r in RATIOS] + [("kmeans", "kmeans_qspace", None, r) for r in RATIOS]
     cs += [("kmeans", k, p, r) for k in ("kmeans_pca", "kmeans_pca_qspace") for p in (64, 128, 256) for r in RATIOS]
     cs += [("gmm", f"gmm{sp}", c, r) for sp in ("", "_qspace") for c in COVS for r in RATIOS]

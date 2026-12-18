@@ -29,6 +29,12 @@ _skip_or_run() {
         "$@"
 }
 
+if [ "${SMOKE:-0}" = 1 ]; then  # quick end-to-end test: the selected configuration only
+    _skip_or_run "cc_mahalanobis_qgen_n1_r0.20_pca256_origeval_v20" --method cc_mahalanobis \
+        --tag_extra r0.20_pca256 --n_clusters_ratio 0.20 --pca_n_components 256
+    exit 0
+fi
+
 echo "=== One-class grid search: $DATASET ==="
 echo "Mahalanobis(8) + cc_mahal(8) + OC-SVM(40) + IForest(24) + DeepSVDD(90) = 170 configs"
 echo ""

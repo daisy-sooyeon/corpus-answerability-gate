@@ -30,9 +30,11 @@ import numpy as np
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
-DATASETS = ["hotpotqa", "musique", "2wiki", "bioasq_factoid"]
+DATASETS = os.environ.get("DATASETS", "hotpotqa musique 2wiki bioasq_factoid").split()
 OUT = "results/contrastive_grid"
 GRID = list(itertools.product([128, 256], [0.05, 0.07, 0.1], [20, 40], [0.5, 1.0, 2.0], [0.0, 0.1, 0.2]))
+if os.environ.get("SMOKE") == "1":  # quick end-to-end test: two configurations only
+    GRID = [(128, 0.1, 40, 2.0, 0.0), (256, 0.1, 40, 2.0, 0.0)]
 SELECTED = "infonce_d128_t0.1_e40_q_repel_a2m0"
 ENC = "mixedbread-ai/mxbai-embed-large-v1"
 
