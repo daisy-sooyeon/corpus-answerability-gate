@@ -1,0 +1,45 @@
+{
+  "method": "contrastive",
+  "dataset": "2wiki",
+  "loss": "infonce",
+  "proj_dim": 128,
+  "hidden_dim": 512,
+  "temperature": 0.1,
+  "epochs": 40,
+  "neg_mode": "q_repel",
+  "repel_alpha": 2.0,
+  "repel_margin": 0.0,
+  "tag": "infonce_d128_t0.1_e40_q_repel_a2m0_sp2024_ts0_origeval_v20",
+  "seed": 2024,
+  "train_seed": 0,
+  "hn_sampling": "uniform",
+  "eval_target": "original",
+  "val_ratio": 0.2,
+  "ratios": [
+    0.8,
+    0.2,
+    0.0
+  ],
+  "n_test": 1000,
+  "n_unans": 200,
+  "original": {
+    "auroc": 0.9511,
+    "auprc": 0.876,
+    "f1": 0.8095,
+    "balanced_acc": 0.8669,
+    "precision": 0.8596,
+    "recall": 0.765,
+    "tp": 153,
+    "fp": 25,
+    "fn": 47,
+    "tn": 775,
+    "threshold": -0.3580177444309446
+  },
+  "timing": {
+    "load_data_sec": 0.928,
+    "clf_fit_sec": 18.315,
+    "clf_predict_total_sec": 0.018,
+    "clf_predict_per_sample_sec": 1.8e-05,
+    "total_sec": 19.846
+  }
+}

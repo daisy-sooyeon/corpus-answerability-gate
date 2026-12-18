@@ -1,0 +1,17 @@
+Dataset,Model,Control_Correct(%),Control_Refusal(%),Control_Incorrect(%)
+2wiki,meta-llama_Llama-3.1-8B-Instruct,10.8,65.0,24.2
+2wiki,Qwen_Qwen3-8B,3.9,95.8,0.3
+2wiki,google_gemma-3-4b-it,24.6,9.9,65.5
+2wiki,Qwen_Qwen3-4B,14.1,76.6,9.3
+bioasq_factoid,meta-llama_Llama-3.1-8B-Instruct,26.6,4.4,69.0
+bioasq_factoid,Qwen_Qwen3-8B,12.8,61.2,26.0
+bioasq_factoid,google_gemma-3-4b-it,15.7,1.7,82.6
+bioasq_factoid,Qwen_Qwen3-4B,12.5,51.0,36.5
+musique,meta-llama_Llama-3.1-8B-Instruct,4.6,48.4,47.0
+musique,Qwen_Qwen3-8B,0.2,99.1,0.7
+musique,google_gemma-3-4b-it,1.8,22.9,75.3
+musique,Qwen_Qwen3-4B,0.3,92.7,7.0
+hotpotqa,meta-llama_Llama-3.1-8B-Instruct,24.0,23.3,52.7
+hotpotqa,Qwen_Qwen3-8B,9.5,81.8,8.7
+hotpotqa,google_gemma-3-4b-it,18.1,3.0,78.9
+hotpotqa,Qwen_Qwen3-4B,14.8,60.0,25.2

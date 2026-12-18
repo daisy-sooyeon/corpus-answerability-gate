@@ -1,0 +1,6 @@
+backbone,delta Correct,delta Over-refusal,delta Incorrect,delta Safe refusal,delta Parametric leak,delta Hallucination
+mxbai,-3.5,4.8,-1.3,1.9,-0.4,-1.5
+bge,-3.5,4.7,-1.3,2.0,-0.4,-1.6
+e5,-3.4,4.8,-1.3,2.3,-0.3,-2.0
+contriever,-3.7,4.9,-1.3,1.6,-0.4,-1.2
+bm25,-3.5,4.7,-1.2,1.2,-0.2,-1.0

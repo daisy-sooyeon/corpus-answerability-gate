@@ -1,0 +1,13 @@
+{
+  "encoder_model": "mixedbread-ai/mxbai-embed-large-v1",
+  "proj_dim": 128,
+  "hidden_dim": 512,
+  "temperature": 0.1,
+  "loss": "infonce",
+  "neg_mode": "q_repel",
+  "repel_alpha": 2.0,
+  "repel_margin": 0.0,
+  "threshold": -0.3972166336361487,
+  "input_dim": 1024,
+  "scoring": "cosine"
+}

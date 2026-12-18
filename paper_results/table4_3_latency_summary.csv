@@ -1,0 +1,11 @@
+gate,dataset,n_runs,skip,gate_sec,inference_ratio,total_ratio,gate_share_of_total
+rs_gold,hotpotqa,4,0.334,0.0,0.671,0.8142,0.0
+rs_gold,musique,4,0.436,0.0,0.5797,0.7477,0.0
+rs_gold,2wiki,4,0.347,0.0,0.6827,0.7764,0.0
+rs_gold,bioasq_factoid,4,0.195,0.0,0.8414,0.8691,0.0
+rs_gold,mean,16,0.328,0.0,0.6937,0.8018,0.0
+ours,hotpotqa,4,0.256,29.9188,0.7479,0.9006,0.0655
+ours,musique,4,0.131,30.0055,0.8776,0.973,0.055
+ours,2wiki,4,0.076,29.7145,0.9431,1.0112,0.0547
+ours,bioasq_factoid,4,0.057,29.0425,0.9665,1.0053,0.0354
+ours,mean,16,0.13,29.6703,0.8838,0.9725,0.0526
