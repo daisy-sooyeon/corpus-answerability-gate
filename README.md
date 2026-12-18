@@ -120,6 +120,9 @@ released gate checkpoints only; the benchmark datasets and pretrained models kee
 
 ## Citation
 
+If you use this code, please cite the thesis; the numbers in this repository follow it. A version of this work
+is under review at ACL Rolling Review (October 2026).
+
 ```bibtex
 @thesis{kim2027corpus,
   title  = {Learning Whether the Corpus Can Answer: Contrastive Pre-Retrieval Detection of Corpus-Unanswerable Queries},
@@ -127,5 +130,12 @@ released gate checkpoints only; the benchmark datasets and pretrained models kee
   school = {Seoul National University},
   type   = {B.S. thesis},
   year   = {2027}
+}
+
+@misc{kim2026corpus,
+  title  = {Learning Whether the Corpus Can Answer: Contrastive Pre-Retrieval Detection of Corpus-Unanswerable Queries},
+  author = {Kim, Sooyeon and Kang, Pilsung},
+  year   = {2026},
+  note   = {Under review at ACL Rolling Review (October 2026)}
 }
 ```
